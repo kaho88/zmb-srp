@@ -17,6 +17,7 @@ class StoreZmbSrpRequest extends FormRequest
             'kill_id' => 'required|integer|unique:zmb_srp_requests,kill_id',
             'kill_hash' => 'nullable|string|max:255',
             'character_id' => 'nullable|integer',
+            'character_name' => 'nullable|string|max:255',
             'ship_type_id' => 'nullable|integer',
             'ship_type_name' => 'nullable|string|max:255',
             'zkb_value' => 'required|numeric|min:0',

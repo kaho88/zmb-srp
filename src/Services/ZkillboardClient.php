@@ -11,6 +11,7 @@ use Seat\Eveapi\Models\Sde\InvType;
 class ZkillboardClient
 {
     const BASE_URL = 'https://zkillboard.com/api';
+    const ESI_BASE_URL = 'https://esi.evetech.net/latest';
     const USER_AGENT = 'kaho88/zmb-srp SeAT plugin Maintainer: kaho88';
 
     private $client;
@@ -19,6 +20,7 @@ class ZkillboardClient
     {
         $this->client = $client ?: new Client([
             'timeout' => 15,
+            'http_errors' => false,
             'headers' => [
                 'Accept' => 'application/json',
                 'Accept-Encoding' => 'gzip',
@@ -53,6 +55,7 @@ class ZkillboardClient
             }
 
             $killmail = isset($decoded[0]) ? $decoded[0] : $decoded;
+            $killmail = $this->hydrateKillmailFromEsi($killId, $killmail);
 
             return $this->normalizeKillmail($killId, $killmail, $submittedUrl);
         });
@@ -95,6 +98,41 @@ class ZkillboardClient
             'submitted_url' => $submittedUrl ?: 'https://zkillboard.com/kill/' . $requestedKillId . '/',
             'zkb_payload' => json_encode($killmail),
         ];
+    }
+
+    private function hydrateKillmailFromEsi($killId, array $killmail)
+    {
+        if (isset($killmail['victim']) && is_array($killmail['victim'])) {
+            return $killmail;
+        }
+
+        $zkb = isset($killmail['zkb']) && is_array($killmail['zkb']) ? $killmail['zkb'] : [];
+        $hash = isset($zkb['hash']) ? $zkb['hash'] : null;
+
+        if (! $hash) {
+            return $killmail;
+        }
+
+        $endpoint = self::ESI_BASE_URL . '/killmails/' . $killId . '/' . $hash . '/?datasource=tranquility';
+        try {
+            $response = $this->client->request('GET', $endpoint);
+        } catch (\Exception $e) {
+            return $killmail;
+        }
+
+        if ($response->getStatusCode() !== 200) {
+            return $killmail;
+        }
+
+        $esiKillmail = json_decode((string) $response->getBody(), true);
+
+        if (! is_array($esiKillmail)) {
+            return $killmail;
+        }
+
+        $esiKillmail['zkb'] = $zkb;
+
+        return $esiKillmail;
     }
 
     private function calculateBaseValue(array $zkb)
@@ -156,6 +194,26 @@ class ZkillboardClient
 
         $type = InvType::where('typeID', $typeId)->first();
 
-        return $type ? $type->typeName : null;
+        if ($type) {
+            return $type->typeName;
+        }
+
+        return Cache::remember('zmb-srp:esi-type-name:' . $typeId, now()->addDay(), function () use ($typeId) {
+            $endpoint = self::ESI_BASE_URL . '/universe/types/' . $typeId . '/?datasource=tranquility&language=en';
+
+            try {
+                $response = $this->client->request('GET', $endpoint);
+            } catch (\Exception $e) {
+                return null;
+            }
+
+            if ($response->getStatusCode() !== 200) {
+                return null;
+            }
+
+            $type = json_decode((string) $response->getBody(), true);
+
+            return is_array($type) && isset($type['name']) ? $type['name'] : null;
+        });
     }
 }

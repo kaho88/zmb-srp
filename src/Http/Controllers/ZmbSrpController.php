@@ -37,6 +37,7 @@ class ZmbSrpController extends Controller
             'kill_id' => $request->input('kill_id'),
             'kill_hash' => $request->input('kill_hash'),
             'character_id' => $request->input('character_id'),
+            'character_name' => $request->input('character_name'),
             'ship_type_id' => $request->input('ship_type_id'),
             'ship_type_name' => $request->input('ship_type_name'),
             'zkb_value' => $request->input('zkb_value'),

@@ -25,7 +25,7 @@ class ZmbSrpRequestSubmitted extends Notification
         $ship = $notifiable->ship_type_name ?: ($notifiable->ship_type_id ?: 'Unknown');
         $zkillUrl = 'https://zkillboard.com/kill/' . $notifiable->kill_id . '/';
 
-        $content = "**New ZMB SRP Request**\n"
+        $content = "**New SRP Request**\n"
             . "**Kill:** {$zkillUrl}\n"
             . "**Submitted By:** {$submittedBy}\n"
             . "**Pilot:** {$pilot}\n"

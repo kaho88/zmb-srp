@@ -1,5 +1,9 @@
 # zmb-srp
 
+[![Latest Stable Version](https://img.shields.io/packagist/v/kaho88/zmb-srp.svg?style=flat-square)](https://packagist.org/packages/kaho88/zmb-srp)
+[![Total Downloads](https://img.shields.io/packagist/dt/kaho88/zmb-srp.svg?style=flat-square)](https://packagist.org/packages/kaho88/zmb-srp)
+[![License](https://img.shields.io/packagist/l/kaho88/zmb-srp.svg?style=flat-square)](https://packagist.org/packages/kaho88/zmb-srp)
+
 `kaho88/zmb-srp` is a small SeAT SRP plugin that accepts zKillboard kill links such as:
 
 ```text
@@ -15,7 +19,7 @@ Requests are made with:
 - `Accept-Encoding: gzip`
 - `User-Agent: kaho88/zmb-srp SeAT plugin Maintainer: kaho88`
 
-The verifier uses `https://zkillboard.com/api/killID/{kill_id}/`, caches responses for one hour, and does not call EVE's official killmail URL.
+The verifier uses `https://zkillboard.com/api/killID/{kill_id}/`, caches responses for one hour, and falls back to ESI killmail data when zKillboard only returns value metadata.
 
 ## Install
 
@@ -63,4 +67,4 @@ The default payout calculation is `Ship + fit` at `90%`. Settings can change the
 
 ## Discord notifications
 
-New SRP requests can be pushed to Discord. Grant `zmb-srp.settings`, open the ZMB SRP settings page, and save a Discord webhook URL. An optional mention such as `<@&1234567890>` can be prepended to the message.
+New SRP requests can be pushed to Discord. Grant `zmb-srp.settings`, open the SRP settings page, and save a Discord webhook URL. An optional mention such as `<@&1234567890>` can be prepended to the message.

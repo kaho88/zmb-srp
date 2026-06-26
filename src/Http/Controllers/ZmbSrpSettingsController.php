@@ -19,6 +19,6 @@ class ZmbSrpSettingsController extends Controller
         setting(['kaho88_zmb_srp_value_mode', $request->input('srp_value_mode')], true);
         setting(['kaho88_zmb_srp_percent', $request->input('srp_percent')], true);
 
-        return redirect()->back()->with('success', 'ZMB SRP settings saved.');
+        return redirect()->back()->with('success', 'SRP settings saved.');
     }
 }

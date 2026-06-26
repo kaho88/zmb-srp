@@ -1,10 +1,10 @@
 <?php
 
 return [
-    'request' => 'Request ZMB SRP',
-    'request_new' => 'Request New ZMB SRP',
-    'my_requests' => 'My ZMB SRP Requests',
-    'admin' => 'ZMB SRP Approval',
+    'request' => 'Request SRP',
+    'request_new' => 'Request New SRP',
+    'my_requests' => 'My SRP Requests',
+    'admin' => 'SRP Approval',
     'zkill_url' => 'zKillboard URL',
     'verify' => 'Verify zKillboard Kill',
     'submit' => 'Submit Request',
@@ -24,10 +24,10 @@ return [
     'action' => 'Action',
     'note' => 'Note',
     'request_note' => 'Fleet ping, doctrine, or reimbursement context',
-    'submitted_ok' => 'ZMB SRP request submitted.',
+    'submitted_ok' => 'SRP request submitted.',
     'note_saved' => 'Note saved.',
     'not_found' => 'Request not found.',
-    'settings' => 'ZMB SRP Settings',
+    'settings' => 'SRP Settings',
     'discord_webhook_url' => 'Discord Webhook URL',
     'discord_mention' => 'Discord Mention',
     'discord_mention_help' => 'Optional role or user mention prepended to new request notifications.',

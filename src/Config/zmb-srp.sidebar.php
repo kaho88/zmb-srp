@@ -2,13 +2,13 @@
 
 return [
     'zmb-srp' => [
-        'name' => 'ZMB SRP',
+        'name' => 'SRP',
         'icon' => 'fas fa-shield-alt',
         'route_segment' => 'zmb-srp',
         'permission' => 'zmb-srp.request',
         'entries' => [
             [
-                'name' => 'Request',
+                'name' => 'Request SRP',
                 'icon' => 'fas fa-file-medical',
                 'route' => 'zmb-srp.request',
                 'permission' => 'zmb-srp.request',

@@ -44,7 +44,7 @@ class ZmbSrpServiceProvider extends AbstractSeatPlugin
 
     public function getName(): string
     {
-        return 'ZMB SRP';
+        return 'SRP';
     }
 
     public function getPackageRepositoryUrl(): string
