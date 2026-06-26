@@ -19,10 +19,48 @@ The verifier uses `https://zkillboard.com/api/killID/{kill_id}/`, caches respons
 
 ## Install
 
-Install it into a SeAT 4 application as a normal local/package plugin, then run migrations:
+### SeAT Docker / `.env`
+
+Add the package to your SeAT plugin line:
+
+```env
+SEAT_PLUGINS=kaho88/zmb-srp
+```
+
+If you already have plugins configured, append it with a comma:
+
+```env
+SEAT_PLUGINS=vendor/other-plugin,kaho88/zmb-srp
+```
+
+Then restart/update the SeAT containers and run migrations:
 
 ```bash
 php artisan migrate
 ```
 
-Assign the `zmb-srp.request`, `zmb-srp.settle`, and optional `zmb-srp.delete` permissions in SeAT.
+### Composer install
+
+For a non-Docker install, require the package in your SeAT installation:
+
+```bash
+composer require kaho88/zmb-srp
+php artisan migrate
+php artisan config:clear
+php artisan cache:clear
+```
+
+Assign these permissions in SeAT:
+
+- `zmb-srp.request`
+- `zmb-srp.settle`
+- `zmb-srp.settings`
+- `zmb-srp.delete` optional
+
+## SRP amount
+
+The default payout calculation is `Ship + fit` at `90%`. Settings can change the base to `Ship + fit`, `Ship only`, or `Everything`, and can change the payout percentage. The exact mode and percentage are stored on every request when it is submitted.
+
+## Discord notifications
+
+New SRP requests can be pushed to Discord. Grant `zmb-srp.settings`, open the ZMB SRP settings page, and save a Discord webhook URL. An optional mention such as `<@&1234567890>` can be prepended to the message.

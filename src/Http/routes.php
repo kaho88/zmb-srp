@@ -45,4 +45,16 @@ Route::group([
         'uses' => 'ZmbSrpAdminController@status',
         'middleware' => 'can:zmb-srp.settle',
     ])->where(['action' => 'approve|reject|paid|pending|delete']);
+
+    Route::get('/settings', [
+        'as' => 'zmb-srp.settings',
+        'uses' => 'ZmbSrpSettingsController@index',
+        'middleware' => 'can:zmb-srp.settings',
+    ]);
+
+    Route::post('/settings', [
+        'as' => 'zmb-srp.settings.save',
+        'uses' => 'ZmbSrpSettingsController@store',
+        'middleware' => 'can:zmb-srp.settings',
+    ]);
 });

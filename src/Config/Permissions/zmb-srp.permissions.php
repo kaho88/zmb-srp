@@ -16,4 +16,9 @@ return [
         'description' => 'Ability to mark ZMB SRP requests for deletion.',
         'division' => 'financial',
     ],
+    'settings' => [
+        'label' => 'Settings',
+        'description' => 'Ability to configure ZMB SRP plugin settings.',
+        'division' => 'financial',
+    ],
 ];

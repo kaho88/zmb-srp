@@ -32,6 +32,10 @@
             <input type="hidden" name="ship_type_name" id="ship_type_name">
             <input type="hidden" name="zkb_value" id="zkb_value">
             <input type="hidden" name="zkb_points" id="zkb_points">
+            <input type="hidden" name="srp_value_mode" id="srp_value_mode">
+            <input type="hidden" name="srp_percent" id="srp_percent">
+            <input type="hidden" name="srp_base_value" id="srp_base_value">
+            <input type="hidden" name="srp_amount" id="srp_amount">
             <input type="hidden" name="submitted_url" id="submitted_url">
             <input type="hidden" name="zkb_payload" id="zkb_payload">
             {{ csrf_field() }}
@@ -51,6 +55,7 @@
                     <th>{{ trans('zmb-srp::zmb-srp.pilot') }}</th>
                     <th>{{ trans('zmb-srp::zmb-srp.ship') }}</th>
                     <th>{{ trans('zmb-srp::zmb-srp.value') }}</th>
+                    <th>{{ trans('zmb-srp::zmb-srp.srp_amount') }}</th>
                     <th>{{ trans('zmb-srp::zmb-srp.status') }}</th>
                     <th>{{ trans('zmb-srp::zmb-srp.submitted') }}</th>
                 </tr>
@@ -75,6 +80,7 @@
                     </td>
                     <td>{{ $srp->ship_type_name ?: $srp->ship_type_id ?: 'Unknown' }}</td>
                     <td class="text-right">{{ number_format($srp->zkb_value, 2) }} ISK</td>
+                    <td class="text-right">{{ number_format($srp->display_srp_amount, 2) }} ISK</td>
                     <td><span class="badge badge-{{ $srp->status_class }}">{{ $srp->status_label }}</span></td>
                     <td><span title="{{ $srp->created_at }}">{{ human_diff($srp->created_at) }}</span></td>
                 </tr>
@@ -112,6 +118,14 @@
                     <td id="detail-value">-</td>
                 </tr>
                 <tr>
+                    <th>{{ trans('zmb-srp::zmb-srp.srp_amount') }}</th>
+                    <td id="detail-srp-amount">-</td>
+                </tr>
+                <tr>
+                    <th>{{ trans('zmb-srp::zmb-srp.srp_mode') }}</th>
+                    <td id="detail-srp-mode">-</td>
+                </tr>
+                <tr>
                     <th>{{ trans('zmb-srp::zmb-srp.points') }}</th>
                     <td id="detail-points">-</td>
                 </tr>
@@ -145,6 +159,10 @@
                 $('#ship_type_name').val(result.ship_type_name);
                 $('#zkb_value').val(result.zkb_value);
                 $('#zkb_points').val(result.zkb_points);
+                $('#srp_value_mode').val(result.srp_value_mode);
+                $('#srp_percent').val(result.srp_percent);
+                $('#srp_base_value').val(result.srp_base_value);
+                $('#srp_amount').val(result.srp_amount);
                 $('#submitted_url').val(result.submitted_url);
                 $('#zkb_payload').val(result.zkb_payload);
 
@@ -152,6 +170,8 @@
                 $('#detail-character').replaceWith('<span id="detail-character" class="id-to-name" data-id="' + (result.character_id || '') + '">' + (result.character_id || 'Unknown') + '</span>');
                 $('#detail-ship').text(result.ship_type_name || result.ship_type_id || 'Unknown');
                 $('#detail-value').text(parseFloat(result.zkb_value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ISK');
+                $('#detail-srp-amount').text(parseFloat(result.srp_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ISK');
+                $('#detail-srp-mode').text(result.srp_percent + '% / ' + result.srp_value_mode);
                 $('#detail-points').text(result.zkb_points || 0);
                 ids_to_names();
 

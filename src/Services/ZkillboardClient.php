@@ -88,9 +88,64 @@ class ZkillboardClient
             'ship_type_name' => $this->getTypeName($shipTypeId),
             'zkb_value' => isset($zkb['totalValue']) ? (float) $zkb['totalValue'] : (isset($zkb['value']) ? (float) $zkb['value'] : 0),
             'zkb_points' => isset($zkb['points']) ? (int) $zkb['points'] : 0,
+            'srp_value_mode' => $this->getSrpValueMode(),
+            'srp_percent' => $this->getSrpPercent(),
+            'srp_base_value' => $this->calculateBaseValue($zkb),
+            'srp_amount' => round($this->calculateBaseValue($zkb) * ($this->getSrpPercent() / 100), 2),
             'submitted_url' => $submittedUrl ?: 'https://zkillboard.com/kill/' . $requestedKillId . '/',
             'zkb_payload' => json_encode($killmail),
         ];
+    }
+
+    private function calculateBaseValue(array $zkb)
+    {
+        $total = isset($zkb['totalValue']) ? (float) $zkb['totalValue'] : (isset($zkb['value']) ? (float) $zkb['value'] : 0);
+
+        switch ($this->getSrpValueMode()) {
+            case 'ship':
+                return $this->firstNumericValue($zkb, ['shipValue', 'hullValue'], $total);
+            case 'all':
+                return $total;
+            case 'ship_fit':
+            default:
+                $ship = $this->firstNumericValue($zkb, ['shipValue', 'hullValue'], null);
+                $fit = $this->firstNumericValue($zkb, ['fittedValue', 'fitValue'], null);
+
+                if ($ship !== null && $fit !== null) {
+                    return $ship + $fit;
+                }
+
+                return $this->firstNumericValue($zkb, ['shipFitValue', 'fittedValue'], $total);
+        }
+    }
+
+    private function firstNumericValue(array $data, array $keys, $fallback)
+    {
+        foreach ($keys as $key) {
+            if (isset($data[$key]) && is_numeric($data[$key])) {
+                return (float) $data[$key];
+            }
+        }
+
+        return $fallback;
+    }
+
+    private function getSrpValueMode()
+    {
+        $mode = setting('kaho88_zmb_srp_value_mode', true) ?: 'ship_fit';
+
+        return in_array($mode, ['ship_fit', 'ship', 'all']) ? $mode : 'ship_fit';
+    }
+
+    private function getSrpPercent()
+    {
+        $percent = setting('kaho88_zmb_srp_percent', true);
+
+        if ($percent === null || $percent === '') {
+            return 90.0;
+        }
+
+        return max(0, min(100, (float) $percent));
     }
 
     private function getTypeName($typeId)

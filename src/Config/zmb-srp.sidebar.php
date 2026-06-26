@@ -19,6 +19,12 @@ return [
                 'route' => 'zmb-srp.admin',
                 'permission' => 'zmb-srp.settle',
             ],
+            [
+                'name' => 'Settings',
+                'icon' => 'fas fa-cogs',
+                'route' => 'zmb-srp.settings',
+                'permission' => 'zmb-srp.settings',
+            ],
         ],
     ],
 ];

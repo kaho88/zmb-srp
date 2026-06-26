@@ -23,6 +23,7 @@
                             <th>{{ trans('zmb-srp::zmb-srp.submitted_by') }}</th>
                             <th>{{ trans('zmb-srp::zmb-srp.ship') }}</th>
                             <th>{{ trans('zmb-srp::zmb-srp.value') }}</th>
+                            <th>{{ trans('zmb-srp::zmb-srp.srp_amount') }}</th>
                             <th>{{ trans('zmb-srp::zmb-srp.status') }}</th>
                             <th>{{ trans('zmb-srp::zmb-srp.submitted') }}</th>
                             <th>{{ trans('zmb-srp::zmb-srp.action') }}</th>
@@ -45,6 +46,10 @@
                             <td>{{ $srp->user ? $srp->user->name : 'User Missing' }}</td>
                             <td>{{ $srp->ship_type_name ?: $srp->ship_type_id ?: 'Unknown' }}</td>
                             <td class="text-right">{{ number_format($srp->zkb_value, 2) }} ISK</td>
+                            <td class="text-right">
+                                {{ number_format($srp->display_srp_amount, 2) }} ISK
+                                <br><small>{{ $srp->srp_percent }}% / {{ $srp->srp_value_mode }}</small>
+                            </td>
                             <td id="zmb-status-{{ $srp->kill_id }}"><span class="badge badge-{{ $srp->status_class }}">{{ $srp->status_label }}</span></td>
                             <td><span title="{{ $srp->created_at }}">{{ human_diff($srp->created_at) }}</span></td>
                             <td>
@@ -78,6 +83,7 @@
                             <th>{{ trans('zmb-srp::zmb-srp.submitted_by') }}</th>
                             <th>{{ trans('zmb-srp::zmb-srp.ship') }}</th>
                             <th>{{ trans('zmb-srp::zmb-srp.value') }}</th>
+                            <th>{{ trans('zmb-srp::zmb-srp.srp_amount') }}</th>
                             <th>{{ trans('zmb-srp::zmb-srp.status') }}</th>
                             <th>{{ trans('zmb-srp::zmb-srp.submitted') }}</th>
                             <th>{{ trans('zmb-srp::zmb-srp.notes') }}</th>
@@ -99,6 +105,10 @@
                             <td>{{ $srp->user ? $srp->user->name : 'User Missing' }}</td>
                             <td>{{ $srp->ship_type_name ?: $srp->ship_type_id ?: 'Unknown' }}</td>
                             <td class="text-right">{{ number_format($srp->zkb_value, 2) }} ISK</td>
+                            <td class="text-right">
+                                {{ number_format($srp->display_srp_amount, 2) }} ISK
+                                <br><small>{{ $srp->srp_percent }}% / {{ $srp->srp_value_mode }}</small>
+                            </td>
                             <td id="zmb-status-{{ $srp->kill_id }}">
                                 <span class="badge badge-{{ $srp->status_class }}">{{ $srp->status_label }}</span>
                                 @can('zmb-srp.delete')
