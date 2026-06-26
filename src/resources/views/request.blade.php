@@ -154,11 +154,6 @@
                     <td><span title="{{ $srp->created_at }}">{{ human_diff($srp->created_at) }}</span></td>
                 </tr>
                 @endforeach
-                @if ($requests->isEmpty())
-                <tr>
-                    <td colspan="7" class="zmb-srp-empty">No SRP requests submitted yet.</td>
-                </tr>
-                @endif
             </tbody>
         </table>
     </div>
@@ -192,7 +187,11 @@
 @include('web::includes.javascript.id-to-name')
 <script type="application/javascript">
     $(function () {
-        $('#zmb-srp-requests').DataTable();
+        $('#zmb-srp-requests').DataTable({
+            language: {
+                emptyTable: 'No SRP requests submitted yet.'
+            }
+        });
         $('#zmb-srp-submit').hide();
 
         $('#zmb-srp-verify').on('click', function () {
