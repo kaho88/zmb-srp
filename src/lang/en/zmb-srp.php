@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'request' => 'Request ZMB SRP',
+    'request_new' => 'Request New ZMB SRP',
+    'my_requests' => 'My ZMB SRP Requests',
+    'admin' => 'ZMB SRP Approval',
+    'zkill_url' => 'zKillboard URL',
+    'verify' => 'Verify zKillboard Kill',
+    'submit' => 'Submit Request',
+    'kill_details' => 'Kill Details',
+    'kill_id' => 'Kill ID',
+    'pilot' => 'Pilot',
+    'ship' => 'Ship',
+    'value' => 'zKill Value',
+    'points' => 'Points',
+    'status' => 'Status',
+    'submitted' => 'Submitted',
+    'submitted_by' => 'Submitted By',
+    'changed_by' => 'Changed By',
+    'notes' => 'Notes',
+    'action' => 'Action',
+    'note' => 'Note',
+    'request_note' => 'Fleet ping, doctrine, or reimbursement context',
+    'submitted_ok' => 'ZMB SRP request submitted.',
+    'note_saved' => 'Note saved.',
+    'not_found' => 'Request not found.',
+];

@@ -1,0 +1,31 @@
+{
+    "name": "kaho88/zmb-srp",
+    "description": "A zKillboard based SRP approval plugin for SeAT.",
+    "type": "seat-plugin",
+    "license": "GPL-2.0",
+    "authors": [
+        {
+            "name": "kaho88"
+        }
+    ],
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "Kaho88\\Seat\\ZmbSrp\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Kaho88\\Seat\\ZmbSrp\\ZmbSrpServiceProvider"
+            ]
+        }
+    },
+    "require": {
+        "eveseat/services": "^4.1",
+        "eveseat/eveapi": "^4.0",
+        "eveseat/web": "^4.0",
+        "guzzlehttp/guzzle": "^6.0|^7.0"
+    }
+}
